@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JSON Exam App</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app">
+    <section class="header">
+      <h1>Exam Conductor</h1>
+      <p>Paste your JSON questions, then start the test.</p>
+    </section>
+
+    <section class="content setup-screen" id="setupScreen">
+      <div class="prompt-box">
+        <div class="prompt-top">
+          <strong>Question Generation Prompt</strong>
+        </div>
+        <div class="prompt-controls">
+          <label class="prompt-field" for="questionCountInput">
+            <span>No of questions</span>
+            <input id="questionCountInput" type="number" min="1" step="1" value="40" />
+          </label>
+          <label class="prompt-field" for="topicInput">
+            <span>Topic</span>
+            <input id="topicInput" type="text" value="Linear Regression" />
+          </label>
+          <label class="prompt-field" for="difficultyInput">
+            <span>Difficulty level</span>
+            <select id="difficultyInput">
+              <option value="beginner">beginner</option>
+              <option value="intermediate">intermediate</option>
+              <option value="advanced">advanced</option>
+              <option value="mixed" selected>mixed</option>
+            </select>
+          </label>
+        </div>
+        <div class="prompt-copy-row">
+          <span class="prompt-note">Click the copy button to copy the prompt. Ask ChatGPT and copy the generated JSON data into the text box below.</span>
+          <button class="primary small-btn" id="copyPromptBtn" type="button">Copy Prompt</button>
+        </div>
+      </div>
+
+      <label for="jsonInput"><strong>Questions JSON</strong></label>
+      <textarea id="jsonInput" spellcheck="false" placeholder='[
+  {
+    "question": "What is the capital of France?",
+    "options": ["Berlin", "Madrid", "Paris", "Rome"],
+    "correctAnswer": "Paris"
+  }
+]'></textarea>
+
+      <div class="actions">
+        <button class="primary" id="startBtn">Start Test</button>
+      </div>
+      <div class="status" id="statusMsg"></div>
+    </section>
+
+    <section class="content quiz-screen" id="quizScreen">
+      <div class="meta">
+        <span id="questionCounter">Question 1 / 1</span>
+        <span id="attemptedCounter">Attempted: 0</span>
+        <span id="unattemptedCounter">Unattempted: 0</span>
+        <span id="reviewCounter">Marked for Review: 0</span>
+      </div>
+      <div class="progress">
+        <div id="progressFill"></div>
+      </div>
+
+      <div class="quiz-layout">
+        <div>
+          <div class="question" id="questionText"></div>
+          <div class="options" id="optionsList"></div>
+
+          <div class="controls">
+            <button class="ghost" id="prevBtn">Previous</button>
+            <button class="ghost" id="nextBtn">Next</button>
+            <button class="ghost" id="markReviewBtn">Mark for Review</button>
+            <button class="primary" id="submitBtn">Submit Test</button>
+          </div>
+        </div>
+
+        <aside class="panel">
+          <h3>Question Navigator</h3>
+          <div class="summary">
+            <span id="attemptedSummary">Attempted: 0</span>
+            <span id="unattemptedSummary">Unattempted: 0</span>
+            <span id="reviewSummary">Marked for Review: 0</span>
+          </div>
+          <div class="legend">
+            <div class="legend-item"><span class="legend-dot dot-attempted"></span>Attempted</div>
+            <div class="legend-item"><span class="legend-dot dot-unattempted"></span>Unattempted</div>
+            <div class="legend-item"><span class="legend-dot dot-review-attempted"></span>Review + Attempted</div>
+            <div class="legend-item"><span class="legend-dot dot-review-unattempted"></span>Review + Unattempted</div>
+          </div>
+          <div class="palette" id="questionPalette"></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="content result-screen" id="resultScreen">
+      <div class="result-card">
+        <h2>Result</h2>
+        <p id="scoreLine"></p>
+        <p id="percentageLine"></p>
+      </div>
+
+      <h3>All Questions Review</h3>
+      <div class="wrong-list" id="questionResultList"></div>
+
+      <div class="actions">
+        <button class="ghost" id="newTestBtn">Take New Test</button>
+      </div>
+    </section>
+  </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
